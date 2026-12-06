@@ -1,0 +1,135 @@
+
+<html>
+<head>
+    <title>Online Examination</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            font-size: 16px;
+        }
+
+        .box {
+            background-color: white;
+            width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        #timer {
+            text-align: right;
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Online Examination</h2>
+
+    <h3 id="timer">Time: 02:00</h3>
+
+    Enter Name:
+    <input type="text" id="name">
+
+    <h3>1. Which is a programming language?</h3>
+    <input type="radio" name="q1" value="a"> Python<br>
+    <input type="radio" name="q1" value="b"> HTML<br>
+    <input type="radio" name="q1" value="c"> CSS<br>
+
+    <h3>2. What is the full form of HTML?</h3>
+    <input type="radio" name="q2" value="a"> High Text Machine Language<br>
+    <input type="radio" name="q2" value="b"> Hyper Text Markup Language<br>
+    <input type="radio" name="q2" value="c"> Hyper Tool Markup Language<br>
+
+    <h3>3. Which language is used for styling web pages?</h3>
+    <input type="radio" name="q3" value="a"> Java<br>
+    <input type="radio" name="q3" value="b"> CSS<br>
+    <input type="radio" name="q3" value="c"> Python<br>
+
+    <br>
+
+    <button onclick="result()">Submit Exam</button>
+
+    <h3 id="output"></h3>
+
+</div>
+
+<script>
+
+var time = 120;
+
+var timer = setInterval(function()
+{
+    var minutes = Math.floor(time / 60);
+    var seconds = time % 60;
+
+    document.getElementById("timer").innerHTML =
+    "Time: " + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+    time--;
+
+    if(time < 0)
+    {
+        clearInterval(timer);
+        result();
+    }
+
+}, 1000);
+
+function result()
+{
+    clearInterval(timer);
+
+    var score = 0;
+    var name = document.getElementById("name").value;
+
+    if(name == "")
+    {
+        name = "Student";
+    }
+
+    if(document.querySelector('input[name="q1"]:checked')?.value == "a")
+    {
+        score++;
+    }
+
+    if(document.querySelector('input[name="q2"]:checked')?.value == "b")
+    {
+        score++;
+    }
+
+    if(document.querySelector('input[name="q3"]:checked')?.value == "b")
+    {
+        score++;
+    }
+
+    document.getElementById("output").innerHTML =
+    "Name: " + name + "<br> Your Score: " + score + "/3";
+
+    document.getElementById("timer").innerHTML = "Exam Finished";
+
+}
+
+</script>
+
+</body>
+</html>
